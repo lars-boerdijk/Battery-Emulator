@@ -616,6 +616,7 @@ void NissanLeafBattery::handle_incoming_can_frame(CAN_frame rx_frame) {
   if (rx_frame.ID != 0x79B) {
     lbc_heard_ms = millis();
     battery_can_alive = true;
+    LEAF_battery_Type = ZE1_BATTERY;  // TEST: e-NV200 40 kWh (6WX2A), vanaf het eerste bericht
   }
 
   switch (rx_frame.ID) {
@@ -745,11 +746,7 @@ void NissanLeafBattery::handle_incoming_can_frame(CAN_frame rx_frame) {
 
       break;
     case 0x59E:
-      //AZE0 2013-2017 or ZE1 2018-2023 battery detected
-      //Only detect as AZE0 if not already set as ZE1
-      if (LEAF_battery_Type != ZE1_BATTERY) {
-        LEAF_battery_Type = AZE0_BATTERY;
-      }
+      LEAF_battery_Type = ZE1_BATTERY;  // TEST: e-NV200 40 kWh (6WX2A)
       break;
     case 0x380:
     case 0x5EB:
