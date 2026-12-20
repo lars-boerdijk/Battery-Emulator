@@ -330,7 +330,7 @@ class NissanLeafBattery : public CanBattery {
   //once and then skipped, leaving 0x01/0x61/0x04/0x02/0x06 as the recurring rotation. Group 0x61
   //is the only reply that runs past 255 bytes, so its first frame carries PCI 0x11 rather than
   //0x10 - see the masked first-frame test in handle_incoming_can_frame().
-  uint8_t PIDgroups[8] = {0x01, 0x61, 0x62, 0x84, 0x04, 0x02, 0x06, 0x83};
+  uint8_t PIDgroups[9] = {0x01, 0x61, 0x62, 0x84, 0x04, 0x02, 0x06, 0x83, 0x82};  //TEST: 0x82 communication DTC records
   //Start on the last entry so the first rotation step wraps to index 0.
   uint8_t PIDindex = sizeof(PIDgroups) / sizeof(PIDgroups[0]) - 1;
   uint8_t poll_burst_remaining = sizeof(PIDgroups) / sizeof(PIDgroups[0]);
