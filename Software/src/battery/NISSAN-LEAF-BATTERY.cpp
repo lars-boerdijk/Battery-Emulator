@@ -14,7 +14,11 @@
 
 //TEST: e-NV200 40 kWh (6WX2A). Instrument cluster message that dala's e-NV200 CAN-bridge sends towards a
 //40 kWh pack every 100 ms (github.com/dalathegreat/Nissan-env200-Battery-Upgrade)
-static CAN_frame LEAF_5E3_TEST = {.FD = false, .ext_ID = false, .DLC = 5, .ID = 0x5E3, .data = {0x8E, 0x00, 0x00, 0x00, 0x80}};
+static CAN_frame LEAF_5E3_TEST = {.FD = false,
+                                  .ext_ID = false,
+                                  .DLC = 5,
+                                  .ID = 0x5E3,
+                                  .data = {0x8E, 0x00, 0x00, 0x00, 0x80}};
 
 uint16_t Temp_fromRAW_to_F(uint16_t temperature);
 
@@ -1585,10 +1589,10 @@ void NissanLeafBattery::transmit_can(unsigned long currentMillis) {
       //If we are on ZE1 battery, handle some extra 100ms messages
       if (LEAF_battery_Type == ZE1_BATTERY) {
         counter_3B8 = (counter_3B8 + 1) % 15;
-        LEAF_3B8.data.u8[2] = counter_3B8;  // 0 - 14 (0x00 - 0x0E)
-        transmit_can_frame(&LEAF_3B8);      // Sending 3B8 removes U1000 and P318E DTC
-        transmit_can_frame(&LEAF_5C5);      // Sending 5C5 removes U214E DTC
-        transmit_can_frame(&LEAF_626);      // Not read by the LBC: it checks 0x625, and only with CANMASK set
+        LEAF_3B8.data.u8[2] = counter_3B8;   // 0 - 14 (0x00 - 0x0E)
+        transmit_can_frame(&LEAF_3B8);       // Sending 3B8 removes U1000 and P318E DTC
+        transmit_can_frame(&LEAF_5C5);       // Sending 5C5 removes U214E DTC
+        transmit_can_frame(&LEAF_626);       // Not read by the LBC: it checks 0x625, and only with CANMASK set
         transmit_can_frame(&LEAF_5E3_TEST);  // TEST: e-NV200 40 kWh (6WX2A)
         if (flip_3B8) {
           flip_3B8 = 0;
